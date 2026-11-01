@@ -1,0 +1,35 @@
+server:
+  port: 8071
+
+spring:
+  application:
+    name: configserver
+  profiles:
+    active: git
+  cloud:
+    config: 
+      server: 
+        git:
+          uri: "https://github.com/pkp0312/config.git"
+          default-label: "main"
+          username: pkp0312
+          password: 1203@Pkp
+          time-out: 20
+          clone-on-start: true
+          force-pull: true
+
+management:
+  endpoints:
+    web:
+      exposure: 
+        include: "*"
+  metric:
+    tags:
+      application: ${spring.application.name}
+  
+logging:
+  pattern:
+    level: "%5p[${spring.application.name},%X{trace_id},%X{span_id}]"
+  level:
+    org.springframework.security: DEBUG
+      

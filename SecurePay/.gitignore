@@ -1,0 +1,37 @@
+# Maven / Spring Boot
+**/target/
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# Logs
+*.log
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Certificates and private keys
+*.key
+*.p12
+*.jks
+
+# OS files
+.DS_Store
+Thumbs.db
+**/target/
+**/bin/
+.idea/
+.vscode/
+*.iml
+*.class
+*.log
+.env
+.env.*
+!.env.example
+*.key
+*.p12
+*.jks
