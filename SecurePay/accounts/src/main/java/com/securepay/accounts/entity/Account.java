@@ -1,5 +1,7 @@
 package com.securepay.accounts.entity;
 
+import java.math.BigDecimal;
+
 import com.securepay.accounts.enums.AccountStatus;
 
 import jakarta.persistence.Column;
@@ -27,6 +29,9 @@ public class Account extends BaseEntity{
 
     @Column(name="account_type")
     private String accountType;
+
+    @Column(name="balance")
+    private BigDecimal balance;
 
     @Column(name="branch_address")
     private String branchAddress;

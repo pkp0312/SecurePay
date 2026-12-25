@@ -10,6 +10,8 @@ import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -22,7 +24,11 @@ public class Payment {
 
     @Column(name = "payment_id")
     @Id 
+    @GeneratedValue(strategy = GenerationType.UUID)
     private UUID paymentId;
+
+    @Column(name = "idempotency_key",unique = true)
+    private String idempotencyKey;
 
     @Column(name = "account_number")
     private Long accountNumber;

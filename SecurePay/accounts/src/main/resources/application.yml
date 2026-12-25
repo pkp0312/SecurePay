@@ -21,10 +21,10 @@ spring:
     hibernate:  
       ddl-auto: update
     show-sql: true
-  security:
-    user:
-      name: praveen
-      password: praveen
+  # security:
+  #   user:
+  #     name: praveen
+  #     password: praveen
 
 eureka:
   instance:

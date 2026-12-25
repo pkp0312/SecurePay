@@ -13,3 +13,17 @@ CREATE TABLE IF NOT EXISTS fraud_assessments (
 
     created_at TIMESTAMP NOT NULL
 );
+
+CREATE TABLE IF NOT EXISTS fraud_rule_result (
+    id INT PRIMARY KEY,
+
+    assessment_id UUID NOT NULL ,
+
+    rule_code VARCHAR(20) NOT NULL,
+
+    triggered VARCHAR(20) NOT NULL,
+
+    score_contribution INT NOT NULL,
+
+    description VARCHAR(255)
+);

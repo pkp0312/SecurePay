@@ -10,14 +10,17 @@ import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestMapping;
 
-import com.securepay.payment.constants.PaymentsConstants;
+// import com.securepay.payment.constants.PaymentsConstants;
 import com.securepay.payment.dto.PaymentResponseDto;
-import com.securepay.payment.dto.ResponseDto;
+// import com.securepay.payment.dto.ResponseDto;
 import com.securepay.payment.dto.paymentRequestDto;
 import com.securepay.payment.services.PaymentService;
 
+import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
 
 @Controller 
@@ -28,11 +31,11 @@ public class PaymentController {
     private final PaymentService serviceImpl;
     
     @PostMapping("/payments")
-    public ResponseEntity<ResponseDto> create(paymentRequestDto reqDto)
+    public ResponseEntity<PaymentResponseDto> create(@RequestHeader("idempotency-key") String idempKey,@Valid @RequestBody paymentRequestDto reqDto)
     {
-        serviceImpl.create(reqDto);
+        PaymentResponseDto response = serviceImpl.create(reqDto,idempKey);
         return ResponseEntity.status(HttpStatus.CREATED)
-                             .body(new ResponseDto(PaymentsConstants.STATUS_201,PaymentsConstants.MESSAGE_201));
+                             .body(response);
     }
 
     @GetMapping("/payments/{paymentId}")
@@ -43,7 +46,7 @@ public class PaymentController {
                              .body(response);
     }
 
-    @GetMapping("/payments/{accountNumer}")
+    @GetMapping("/payments/account/{accountNumber}")
     public ResponseEntity<List<PaymentResponseDto>> fetchByAcc(@PathVariable Long accountNumber)
     {
         List<PaymentResponseDto> list=serviceImpl.fetchByAcc(accountNumber);

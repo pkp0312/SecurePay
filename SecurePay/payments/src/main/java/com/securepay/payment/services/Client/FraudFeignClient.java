@@ -11,7 +11,7 @@ import com.securepay.payment.dto.FraudResponseDto;
 @FeignClient(name = "frauds",fallback = FraudsFallback.class)
 public interface FraudFeignClient {
 
-    @PostMapping("/fraud/assessments")
+    @PostMapping("api/v1/fraud/assessments")
     public ResponseEntity<FraudResponseDto> assessment(@RequestBody FraudRequestDto reqDto);
     
 }

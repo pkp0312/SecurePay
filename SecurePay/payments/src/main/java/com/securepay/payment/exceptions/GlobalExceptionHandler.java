@@ -47,6 +47,19 @@ public class GlobalExceptionHandler{
 
     }
 
+    @ExceptionHandler(PaymentConflictException.class)
+    public ResponseEntity<ErrorResponseDto> paymentConflict(PaymentConflictException exc,WebRequest webRequest)
+    {
+        ErrorResponseDto error=new ErrorResponseDto(
+            webRequest.getDescription(false), 
+            HttpStatus.CONFLICT,
+            exc.getMessage(),
+            LocalDateTime.now() 
+        ); 
+
+        return new ResponseEntity<>(error,HttpStatus.CONFLICT);
+
+    }
      @ExceptionHandler(MethodArgumentNotValidException.class)
     public ResponseEntity<Map<String,String>> ValidationException(MethodArgumentNotValidException exc)
     {

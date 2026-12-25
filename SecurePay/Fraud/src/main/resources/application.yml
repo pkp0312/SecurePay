@@ -20,11 +20,13 @@ spring:
     hibernate:  
       ddl-auto: update
     show-sql: true
-  security:
-    user:
-      name: praveen
-      password: praveen
+  # security:
+  #   user:
+  #     name: praveen
+  #     password: praveen
 logging:
+  pattern:
+    level: "%5p[${spring.application.name},%X{trace_id},%X{span_id}]"
   level:
     org.springframework.security: DEBUG
 eureka:
@@ -57,8 +59,3 @@ management:
   metric:
     tags:
       application: ${spring.application.name}
-
-logging:
-  pattern:
-    level: "%5p[${spring.application.name},%X{trace_id},%X{span_id}]"
-      

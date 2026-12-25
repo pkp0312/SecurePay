@@ -8,7 +8,7 @@ import com.securepay.payment.dto.paymentRequestDto;
 
 public interface PaymentService {
     
-    public void create(paymentRequestDto requestDto);
+    public PaymentResponseDto create(paymentRequestDto requestDto,String idempKey);
 
     public PaymentResponseDto fetch(UUID paymentId);
 

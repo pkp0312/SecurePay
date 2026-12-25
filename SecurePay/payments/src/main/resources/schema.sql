@@ -1,7 +1,7 @@
 CREATE TABLE payments (
     payment_id UUID PRIMARY KEY,
 
-    -- idempotency_key VARCHAR(100) NOT NULL UNIQUE,
+    idempotency_key VARCHAR(100) NOT NULL UNIQUE,
 
     account_number int NOT NULL,
 

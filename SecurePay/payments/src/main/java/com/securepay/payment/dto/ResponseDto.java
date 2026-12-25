@@ -1,6 +1,5 @@
 package com.securepay.payment.dto;
 
-
 import lombok.AllArgsConstructor;
 import lombok.Data;
 

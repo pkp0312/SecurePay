@@ -1,5 +1,7 @@
 package com.securepay.payment.dto;
 
+import java.math.BigDecimal;
+
 import com.securepay.payment.enums.AccountStatus;
 
 import jakarta.validation.constraints.NotEmpty;
@@ -14,6 +16,8 @@ public class AccountsDto {
 
     // @NotEmpty(message = "Account Type should not be Empty")
     private String accountType;
+
+    private BigDecimal balance;
 
     @NotEmpty(message = "Branch Address should not be Empty")
     private String branchAddress;

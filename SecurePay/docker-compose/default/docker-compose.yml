@@ -69,8 +69,8 @@ services:
   accounts:
     image: "praveen/accounts.v01:latest"
     container_name: accounts-ms
-    # ports: 
-    #   - "8080:8080"
+    ports: 
+      - "8080:8080"
     depends_on:
       configserver:
         condition: service_healthy
@@ -102,8 +102,8 @@ services:
   frauds:
     image: "praveen/fraudsdetection.v01:latest"
     container_name: frauds-ms
-    # ports: 
-    #   - "8090:8090"
+    ports: 
+      - "8090:8090"
     depends_on:
       configserver:
         condition: service_healthy
@@ -135,8 +135,8 @@ services:
   payments:
     image: "praveen/payment.v01:latest"
     container_name: payments-ms
-    # ports: 
-    #   - "9080:9080"
+    ports: 
+      - "9080:9080"
     depends_on:
       configserver:
         condition: service_healthy
@@ -426,16 +426,16 @@ services:
       retries: 5
     networks:
       - securepaynetwork
-  message:
-    image: "eazybytes/message:s13"
-    container_name: message-ms
-    depends_on:
-      rabbit:
-        condition: service_healthy
-    environment:
-      SPRING_RABBITMQ_HOST: "rabbit"
-    networks:
-      - securepaynetwork
+  # message:
+  #   image: "eazybytes/message:s13"
+  #   container_name: message-ms
+  #   depends_on:
+  #     rabbit:
+  #       condition: service_healthy
+  #   environment:
+  #     SPRING_RABBITMQ_HOST: "rabbit"
+  #   networks:
+  #     - securepaynetwork
 
 networks:
   securepaynetwork:

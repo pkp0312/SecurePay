@@ -2,7 +2,7 @@ package com.securepay.gatewayserver.config;
 
 import org.springframework.context.annotation.Configuration;
 import org.springframework.core.convert.converter.Converter;
-import org.springframework.http.HttpMethod;
+// import org.springframework.http.HttpMethod;
 import org.springframework.security.authentication.AbstractAuthenticationToken;
 import org.springframework.security.config.annotation.web.reactive.EnableWebFluxSecurity;
 import org.springframework.security.config.web.server.ServerHttpSecurity;
@@ -19,7 +19,16 @@ public class securityConfig {
 
     public SecurityWebFilterChain springSecurityFilterChain(ServerHttpSecurity serverHttpSecurity)
     {
-        serverHttpSecurity.authorizeExchange(exchanges -> exchanges.pathMatchers(HttpMethod.GET).permitAll())
+        serverHttpSecurity.authorizeExchange(
+                                            exchanges -> exchanges
+                                                                    // .pathMatchers("/securepay/**").permitAll()
+                                                                   .pathMatchers("/actuator/health").permitAll()
+                                                                   .pathMatchers("/actuator/prometheus").permitAll()
+                                                                   .pathMatchers("/securepay/accounts/**").hasRole("ADMIN")
+                                                                   .pathMatchers("/securepay/frauds/**").hasRole("ADMIN")
+                                                                   .pathMatchers("/securepay/payments/**").hasAnyRole("USER","ADMIN")
+                                                                   .anyExchange().authenticated()                            
+                            )
                           .oauth2ResourceServer(oauth2ResourceServerSpec -> oauth2ResourceServerSpec
                                                                                                 // .jwt(Customizer.withDefaults()));
                                                                                                    .jwt(jwtSpec -> jwtSpec.jwtAuthenticationConverter(grantedAuthoritiesExtractor())));

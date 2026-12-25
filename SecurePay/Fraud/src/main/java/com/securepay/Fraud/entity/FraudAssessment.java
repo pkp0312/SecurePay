@@ -7,6 +7,10 @@ import com.securepay.Fraud.enums.Decision;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.EnumType;
+import jakarta.persistence.Enumerated;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -20,6 +24,7 @@ public class FraudAssessment {
 
     @Id 
     @Column(name = "assessment_id")
+    @GeneratedValue(strategy = GenerationType.UUID)
     private UUID assessmentId;
     
     @Column(name = "payment_id")
@@ -31,6 +36,7 @@ public class FraudAssessment {
     @Column(name = "risk_score")
     private int riskScore;
 
+    @Enumerated(EnumType.STRING)
     @Column(name = "decision")
     private Decision decision;
     

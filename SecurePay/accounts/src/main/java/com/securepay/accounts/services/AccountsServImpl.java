@@ -1,5 +1,7 @@
 package com.securepay.accounts.services;
 
+import java.math.BigDecimal;
+// import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
@@ -9,13 +11,15 @@ import java.util.Random;
 import org.springframework.stereotype.Service;
 
 import com.securepay.accounts.Exceptions.ResourceNotFoundException;
-import com.securepay.accounts.Exceptions.customerAlreadyExistsException;
+// import com.securepay.accounts.Exceptions.customerAlreadyExistsException;
 import com.securepay.accounts.constants.AccountsConstants;
 import com.securepay.accounts.dto.AccUpdDto;
+import com.securepay.accounts.dto.AccountsDto;
 import com.securepay.accounts.dto.CustomerDto;
 import com.securepay.accounts.entity.Account;
 import com.securepay.accounts.entity.Customer;
 import com.securepay.accounts.enums.AccountStatus;
+import com.securepay.accounts.mappers.AccountsMapper;
 import com.securepay.accounts.mappers.CustomerMapper;
 import com.securepay.accounts.repository.AccountRepository;
 import com.securepay.accounts.repository.CustomerRepository;
@@ -33,12 +37,37 @@ public class AccountsServImpl implements AccountsService {
     public void createAccount(CustomerDto customerDto) {
         Optional<Customer> optionalCustomer = customerRepo.findByMobileNumber(customerDto.getMobileNumber());
         if(optionalCustomer.isPresent())
-            throw new customerAlreadyExistsException("Customer already Exists with given mobile Numer: "+customerDto.getMobileNumber());
+        {
+            Customer customer = CustomerMapper.mapToCustomer(customerDto,new Customer());
+            customer.setCustomerId(optionalCustomer.get().getCustomerId());
+            if(customerDto.getAccountDto()!=null)
+            {
+                Account account = accountRepo.findByCustomerId(customer.getCustomerId()).orElseThrow(
+                        () -> new ResourceNotFoundException("Account", "Customer Id", customer.getCustomerId().toString()));
+                AccountsDto dto = customerDto.getAccountDto();
+                account.setBalance(dto.getBalance());
+                account.setBranchAddress(dto.getBranchAddress());
+                account.setUpdatedAt(LocalDateTime.now());
+                account.setUpdatedBy("Anonymous");
+                
+                accountRepo.save(account);
+            }
+            customer.setUpdatedAt(LocalDateTime.now());
+            customerRepo.save(customer);
+            return;
+            // throw new customerAlreadyExistsException("Customer already Exists with given mobile Numer: "+customerDto.getMobileNumber());
+        }
         Customer customer = CustomerMapper.mapToCustomer(customerDto,new Customer());
         customer.setCreatedAt(LocalDateTime.now());
         customer.setCreatedBy("Anonymous");
         Customer savedCustomer = customerRepo.save(customer);
         Account account = createNewAccount(savedCustomer);
+        if(customerDto.getAccountDto() != null)
+        {
+            AccountsDto dto = customerDto.getAccountDto();
+            account.setBalance(dto.getBalance());
+            account.setBranchAddress(dto.getBranchAddress());
+        }
         accountRepo.save(account);
     }
 
@@ -54,6 +83,7 @@ public class AccountsServImpl implements AccountsService {
         account.setCreatedAt(LocalDateTime.now());
         account.setStatus(AccountStatus.ACTIVE);
         account.setCreatedBy("Anonymous");
+        account.setBalance(new BigDecimal("1000.00"));
         
         return account;
 
@@ -68,6 +98,9 @@ public class AccountsServImpl implements AccountsService {
             ()->new ResourceNotFoundException("Customer","Customer Id",account.getCustomerId().toString())
         );
         CustomerDto customerDto =CustomerMapper.mapToCustomerDto(customer,new CustomerDto());
+        
+        AccountsDto accountDto = AccountsMapper.mapToAccountsDto(account, new AccountsDto());
+        customerDto.setAccountDto(accountDto);
 
         return customerDto;
     }
@@ -95,9 +128,18 @@ public class AccountsServImpl implements AccountsService {
     public List<CustomerDto> fetchAll() {
         List<Customer> customers=customerRepo.findAll();
         List<CustomerDto> customerDto=new ArrayList<>();
+        
         for(Customer customer: customers)
         {
-            customerDto.add(CustomerMapper.mapToCustomerDto(customer,new CustomerDto()));
+            CustomerDto cusDto = CustomerMapper.mapToCustomerDto(customer,new CustomerDto());
+            Account account = accountRepo.findByCustomerId(customer.getCustomerId()).orElseThrow(
+                    ()->new ResourceNotFoundException("Customer Id", "customerId",customer.getCustomerId().toString())
+                );
+
+            AccountsDto accDto = AccountsMapper.mapToAccountsDto(account,new AccountsDto());
+            cusDto.setAccountDto(accDto);
+            customerDto.add(cusDto);
+            
         }
 
         return customerDto;

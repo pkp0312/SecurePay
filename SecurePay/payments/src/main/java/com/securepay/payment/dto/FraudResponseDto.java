@@ -9,6 +9,7 @@ import lombok.Data;
 @Data 
 public class FraudResponseDto {
 
+    private UUID assessmentId;
 
     private UUID paymentId;
 
